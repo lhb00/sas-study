@@ -1,0 +1,14 @@
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     1
+
+             Obs    lastname    datein    dateout    roomrate    equipcost    days    roomcharge     total
+
+              1      Akron       14339     14343        175        298.45       5         875       1173.45
+              2      Brown       14346     14365         25         26.78      20         500        526.78
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     2
+
+       Obs    lastname          datein         dateout    roomrate    equipcost    days    roomcharge     total
+
+        1      Akron       Apr 5, 1999     Apr 9, 1999       175        298.45       5         875       1173.45
+        2      Brown      Apr 12, 1999     May 1, 1999        25         26.78      20         500        526.78
+

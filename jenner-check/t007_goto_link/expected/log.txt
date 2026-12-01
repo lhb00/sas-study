@@ -1,0 +1,90 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* goto/link�� ������ : ���๮�� ��ġ�� �ٲ���*/
+5          /* ������: GOTO��: RETURN ���� �� data step�� ó������ ��. LINK��: LINK���� ���Ͽ� ��ġ�� �ٲ� �� RETURN�� ������ LINK�� �ٷ� ���������� ����.*/
+6          DATA division;
+7          	INPUT X Y;
+8          	IF Y = 0 THEN GOTO noway; /* noway :  ��Ҹ� ��Ÿ����, ���๮�� �ƴ϶� ��Ҹ� ��Ÿ���� ���Ҹ� ��.*/
+9          	/* ���� �� noway�� �̵�, z�� ����ġ*/
+10         	Z = X / Y;
+11         	noway: /* noway �ڿ��� ;(semicolon)�� �ƴ϶� :(colon)�� ���� �Ϳ� ���� => ���� ���� ;(semicolon)�� ���� �ʴ� ��ǥ�� ���� �� �ϳ�*/
+12         	Q = X + Y;
+13         CARDS;
+17         ;
+18         RUN; PROC PRINT; RUN;
+NOTE: DATA WORK.DIVISION
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.DIVISION has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19
+20         DATA division;
+NOTE: PROC PRINT data=WORK.DIVISION
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+
+NOTE: There were 3 observations read from the data set WORK.DIVISION.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21         	INPUT X Y;
+22         	IF Y = 0 THEN GOTO noway;
+23         	Z = X / Y;
+24         	RETURN; /* �⺻������  RETURN���� ������ DATA STEP�� ù ��° �ܰ�� ���ư���. ��, Q�� ����ġ�� �ȴ�.*/
+25         	noway:
+26         	Q = X + Y;
+27         	CARDS;
+31         	;
+32         RUN;
+NOTE: DATA WORK.DIVISION
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.DIVISION has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.DIVISION
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+
+NOTE: There were 3 observations read from the data set WORK.DIVISION.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         /* ��� ��� data step���� link���� �ִ�. => cards�� �ٷ� ����! ���� cards�� �ٷ� ������ link���� �ۼ��ϰ� �ۼ����� �ʰ� �Ȱ��� ����� ������.*/
+36         /* �� cards�� �ٷ� ������ return�� �߻��Ѵ�.*/
+37         DATA division;
+38         		INPUT X Y;
+39         		IF Y = 0 THEN LINK modify; /* 1. LINK���� RETURN���� �׻� �Բ��Ѵ�. 2. LINK���� ���Ͽ� ��ġ�� �ٲ� �� RETURN�� ������ LINK�� �ٷ� ���������� ����.*/
+40         		Z = X  / Y; C = 'OK';
+41         		RETURN;
+42         		modify : X = X + 1 ; Y = Y + 1;
+43         		RETURN; /* ���� ���뿡 ���� return���� ��� ���� ����� �Ȱ����� return���� ����� �ִ� ���� ���� ���� �� �ٶ����ϴ�.*/
+44
+45         		CARDS;
+49         		;
+50         RUN; PROC PRINT; RUN;
+NOTE: DATA WORK.DIVISION
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.DIVISION has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=WORK.DIVISION
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+
+NOTE: There were 3 observations read from the data set WORK.DIVISION.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

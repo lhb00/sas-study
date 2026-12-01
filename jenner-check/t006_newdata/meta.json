@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_newdata",
+  "source_file": "newdata.sas",
+  "source_blob_sha": "7e8fd02fd8dc32250515e3e74b7efe4367f8f054",
+  "source_commit": "fad78789dd312bb9cdc66a0ef1096e9399bbd68f",
+  "notes": "Study script run unmodified; inline CARDS data, options obs=100 autoexec."
+}

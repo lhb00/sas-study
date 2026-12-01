@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_set2",
+  "source_file": "set2.sas",
+  "source_blob_sha": "3975afcb4df2e4be5650c55ce2da11a573b9a738",
+  "source_commit": "fad78789dd312bb9cdc66a0ef1096e9399bbd68f",
+  "notes": "Study script run unmodified; inline CARDS data, options obs=100 autoexec."
+}

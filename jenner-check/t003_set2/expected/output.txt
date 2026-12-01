@@ -1,0 +1,103 @@
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     1
+
+                                                   Obs    name    sex
+
+                                                    1     Sung     M
+                                                    2     Park     F
+                                                    3     Kim      M
+                                                    4     Lee      F
+                                                    5     Moon     F
+                                                    6     Yoon     M
+                                                    7     Oh       M
+                                                    8     Jang     F
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     2
+
+                                               Obs    name    sex    age
+
+                                                1     Moon     F       .
+                                                2     Yoon     M       .
+                                                3     Oh       M       .
+                                                4     Jang     F       .
+                                                5     Sung            33
+                                                6     Park            23
+                                                7     Kim             12
+                                                8     Lee             45
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     3
+
+                                               Obs    name    sex    age
+
+                                                1     Sung     M       .
+                                                2     Park     F       .
+                                                3     Kim      M       .
+                                                4     Lee      F       .
+                                                5     Sung     F      33
+                                                6     Park     M      23
+                                                7     Lee      F      45
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     4
+
+                                                   Obs    name    sex
+
+                                                    1     Kim      M
+                                                    2     Lee      F
+                                                    3     Park     F
+                                                    4     Sung     M
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     5
+
+                                                   Obs    name    sex
+
+                                                    1     Jang     F
+                                                    2     Moon     F
+                                                    3     Oh       M
+                                                    4     Yoon     M
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     6
+
+                                                   Obs    name    sex
+
+                                                    1     Jang     F
+                                                    2     Kim      M
+                                                    3     Lee      F
+                                                    4     Moon     F
+                                                    5     Oh       M
+                                                    6     Park     F
+                                                    7     Sung     M
+                                                    8     Yoon     M
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     7
+
+                                               Obs    name    sex    age
+
+                                                1     Sung     M      33
+                                                2     Park     F      23
+                                                3     Kim      M      12
+                                                4     Lee      F      45
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     8
+
+                                               Obs    name    age    sex
+
+                                                1     Sung     33     M
+                                                2     Park     23     F
+                                                3     Kim      12     M
+                                                4     Lee      45     F
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     9
+
+                                               Obs    name    sex    age
+
+                                                1     Sung     F      33
+                                                2     Park     M      23
+                                                3     Lee      F      45
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026    10
+
+                                               Obs    name    sex    age
+
+                                                1     Sung     M      33
+                                                2     Park     F      23
+                                                3     Kim      M      45
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_if_then_else",
+  "source_file": "if_then_else.sas",
+  "source_blob_sha": "6dba0d69d6483dbaa86340ab97d2d32344fe1a97",
+  "source_commit": "fad78789dd312bb9cdc66a0ef1096e9399bbd68f",
+  "notes": "Study script run unmodified; inline CARDS data, options obs=100 autoexec."
+}

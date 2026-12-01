@@ -1,0 +1,63 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          Data year;
+5          input dt1 date7. @9 dt2 mmddyy10. @20 dt3 ddmmyy8. @29 dt4 yymmdd10.;
+6          /* �̿� ���� format�� �����������.*/
+7          put dt1-dt4; /* put: �α�â�� write�϶�� �ǹ�*/
+8          cards;
+10         ;run;
+NOTE: DATA WORK.YEAR
+
+NOTE: Processing inline DATALINES (1 lines)
+14611 14611 14611 14611
+
+NOTE: The data set WORK.YEAR has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+11         options yearcutoff=1920; /* options ������ �ش��ϴ� Ű����� ����� ����. page size ���... �ʹ� ���� ������ �׶� �׶� �����ϴ� ���� ����.*/
+NOTE: Option YEARCUTOFF changed to 1920.
+12         /* yearcutoff�� �پ��� ��Ģ�� �����µ�, �翬�� �� �ڸ� ���ڷ� ������ �ԷµǾ��� ���� ����ȴ�. 4�ڸ� ������ ���� ������� �ʴ´�.*/
+13         /* 100�� ���� �ȿ� �ִ� ���ڸ� �� �ڸ� ���ڷ� ������ �����ϸ�, �� ���� ���� ���ڸ� �����ϰ� �ʹٸ� �� �ڸ��� �Է����־�߸� �Ѵ�.*/
+14         data bills;
+15         input lastname $8. @10 datein mmddyy8. +1 dateout mmddyy8. +1 roomrate 6. @35
+16         equipcost 6.;
+17         days=dateout-datein+1;
+18         roomcharge=days*roomrate;
+19         total=roomcharge+equipcost;
+20         cards;
+23         ;
+24         run;
+NOTE: DATA WORK.BILLS
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.BILLS has 2 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25         proc print; run;
+NOTE: PROC PRINT data=WORK.BILLS
+
+NOTE: PROC PRINT completed: 2 observations printed, 8 variables
+
+NOTE: There were 2 observations read from the data set WORK.BILLS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26         /* ���� X �� ������ �ִ� �Ӽ� �״�� ����Ʈ�Ѵ�.*/
+27
+28
+29         proc print data=bills;
+30         format datein dateout worddate12.; /* worddate12.Ű����� 12�ڸ� ��¥ ���� ���� ���� roomrate�� ���� ���� �����̳�, ���ڴ� ��� ��¥�� ������ ��ȯ �����ϹǷ� ��¥ �������� ��� �����ϴ�.*/
+31         run;
+NOTE: PROC PRINT data=WORK.BILLS
+
+NOTE: PROC PRINT completed: 2 observations printed, 8 variables
+
+NOTE: There were 2 observations read from the data set WORK.BILLS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

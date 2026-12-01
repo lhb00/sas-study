@@ -1,0 +1,134 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data exd;
+5          input sex $ course $;
+6          cards;
+12         run;
+NOTE: DATA WORK.EXD
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.EXD has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13         DATA exd1;
+14         	SET exd;
+15         	IF SEX = 'M'; /* ���ǹ��� ����. ���� ���� �����͸� �ҷ���*/
+16         RUN;
+NOTE: DATA WORK.EXD1
+
+
+NOTE: There were 5 observations read from the data set WORK.EXD.
+NOTE: The data set WORK.EXD1 has 2 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17         PROC PRINT;
+18         RUN;
+NOTE: PROC PRINT data=WORK.EXD1
+
+NOTE: PROC PRINT completed: 2 observations printed, 2 variables
+
+NOTE: There were 2 observations read from the data set WORK.EXD1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19
+20         DATA exd2;
+21         		SET exd;
+22         		IF SEX = 'M' THEN SEX = 'Male'; /* set������ ��ü �����͸� �ҷ��� �� Ư�� ���� ���� �� ���ɹ� ����*/
+23         RUN;
+NOTE: DATA WORK.EXD2
+
+
+NOTE: There were 5 observations read from the data set WORK.EXD.
+NOTE: The data set WORK.EXD2 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24         PROC PRINT;
+25         RUN;
+NOTE: PROC PRINT data=WORK.EXD2
+
+NOTE: PROC PRINT completed: 5 observations printed, 2 variables
+
+NOTE: There were 5 observations read from the data set WORK.EXD2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         DATA exd3;
+28         		SET exd;
+29         		IF SEX = 'M' THEN SEX = 'Male';
+30         						ELSE SEX = 'Female'; /* ���� ������ 1�� ���ɹ� ����, �ƴϸ� 2�� ���ɹ� ����*/ /* else�� �տ� if���� ������ �翬�� ���� �� ������ �߻��ϰ� �ȴ�.*/
+31         RUN;
+NOTE: DATA WORK.EXD3
+
+
+NOTE: There were 5 observations read from the data set WORK.EXD.
+NOTE: The data set WORK.EXD3 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32         PROC PRINT;
+33         RUN;
+NOTE: PROC PRINT data=WORK.EXD3
+
+NOTE: PROC PRINT completed: 5 observations printed, 2 variables
+
+NOTE: There were 5 observations read from the data set WORK.EXD3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         DATA exd4;
+36         set exd;
+37         if SEX = 'M' and course= 'stat1111' then sex= "Male"; /* ���ǽ� 2���� and�� �����ϱ�*/
+38         RUN;
+NOTE: DATA WORK.EXD4
+
+
+NOTE: There were 5 observations read from the data set WORK.EXD.
+NOTE: The data set WORK.EXD4 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39         proc print;
+40         run;
+NOTE: PROC PRINT data=WORK.EXD4
+
+NOTE: PROC PRINT completed: 5 observations printed, 2 variables
+
+NOTE: There were 5 observations read from the data set WORK.EXD4.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         DATA exd5;
+43         set exd;
+44         IF SEX = 'M' then if course = 'stat1111' then sex="Male1";
+45         														else sex="Male2"; /* else���� ���� ������ �ִ� if���� ����ȴ�.*/
+46         				else if  course = 'stat1111' then sex="Female1"; /* ���ǽ� ���� ���ǽ�*/
+47         														  else sex="Female2";
+48         RUN;
+NOTE: DATA WORK.EXD5
+
+
+NOTE: There were 5 observations read from the data set WORK.EXD.
+NOTE: The data set WORK.EXD5 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+49         proc print;
+50         run;
+NOTE: PROC PRINT data=WORK.EXD5
+
+NOTE: PROC PRINT completed: 5 observations printed, 2 variables
+
+NOTE: There were 5 observations read from the data set WORK.EXD5.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

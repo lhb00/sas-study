@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T17:47:29.538171Z",
+  "_captured_run_id": "r_44e8e3e88e224ac581f5dc28ee9f978a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.OWNER has 3 observations and 1 variables.",
+    "NOTE: The data set WORK.CAR has 3 observations and 3 variables.",
+    "NOTE: The data set WORK.COLOR has 4 observations and 1 variables.",
+    "NOTE: The data set WORK.DRIVER1 has 4 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

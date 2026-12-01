@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_daytime",
+  "source_file": "daytime.sas",
+  "source_blob_sha": "2014b4fcf9ab552c401bd3d43ecd0a78c6fd00fe",
+  "source_commit": "fad78789dd312bb9cdc66a0ef1096e9399bbd68f",
+  "notes": "Study script run unmodified; inline CARDS data, options obs=100 autoexec."
+}

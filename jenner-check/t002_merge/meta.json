@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_merge",
+  "source_file": "merge.sas",
+  "source_blob_sha": "79d21b40ef50ea2f8a53c86dee24a368f6d4c6f6",
+  "source_commit": "fad78789dd312bb9cdc66a0ef1096e9399bbd68f",
+  "notes": "Study script run unmodified; inline CARDS data, options obs=100 autoexec."
+}

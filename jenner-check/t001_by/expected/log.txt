@@ -1,0 +1,120 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* by���� ���غ����� �־ ���غ����� �����ϴ� ����*/
+5          /* by���� ���ؼ� �Ϲ�������*/
+6
+7          data a1;
+8          input name $ sex $;
+9          cards;
+14         ;
+15         run;
+NOTE: DATA WORK.A1
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.A1 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         data aa1;set a1;run;
+NOTE: DATA WORK.AA1
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: The data set WORK.AA1 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18         proc sort data=aa1; by sex; run; /* sex�� �������θ� �������� ���ĵȴ�.*/
+NOTE: PROC SORT data=WORK.AA1
+
+NOTE: There were 4 observations read from the data set WORK.AA1.
+NOTE: The data set WORK.AA1 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+19         proc print;run;
+NOTE: PROC PRINT data=WORK.AA1
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.AA1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         data aa2;set a1; run;
+NOTE: DATA WORK.AA2
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: The data set WORK.AA2 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22         proc sort data=aa2; by sex name; run; /* name ������ ���ؼ��� �������� ������ �Ϸ��� by�� �ڿ� name�� �� �����־�� �Ѵ�.*/
+NOTE: PROC SORT data=WORK.AA2
+
+NOTE: There were 4 observations read from the data set WORK.AA2.
+NOTE: The data set WORK.AA2 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+23         proc print;run;
+NOTE: PROC PRINT data=WORK.AA2
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.AA2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         data aa3;set a1; run;
+NOTE: DATA WORK.AA3
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: The data set WORK.AA3 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26         proc sort data=aa3; by descending sex name; run; /* descending�� �� ���� ������, �� �ٷ� �ڿ� �ִ� �������� ����ȴ�. ��� ������ �����Ϸ��� ������ descending�� �����ִ� ���� �ʿ��ϴ�.*/
+NOTE: PROC SORT data=WORK.AA3
+
+NOTE: There were 4 observations read from the data set WORK.AA3.
+NOTE: The data set WORK.AA3 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+27         proc print;run;
+NOTE: PROC PRINT data=WORK.AA3
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.AA3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28
+29         data aa4;set a1;run;
+NOTE: DATA WORK.AA4
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: The data set WORK.AA4 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30         proc sort data=aa4; by descending sex descending name; run; /* name ������ ���ؼ��� �������� ���ĵȴ�.*/
+NOTE: PROC SORT data=WORK.AA4
+
+NOTE: There were 4 observations read from the data set WORK.AA4.
+NOTE: The data set WORK.AA4 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+31         proc print;run;
+NOTE: PROC PRINT data=WORK.AA4
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.AA4.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

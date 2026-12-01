@@ -1,0 +1,268 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* set�� ex. �����Ͱ� ���� 1/2�г� �����͸� �����ϴ� ���̶�� �Ѵٸ�, ���Ϸ� �����ؾ��Ѵ�. ���� �¿���� ���� ����*/
+5          /* */
+6          data a1;
+7          input name $ sex $;
+8          cards;
+13         ;
+14         run;
+NOTE: DATA WORK.A1
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.A1 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+15         data a2;
+16         input name $ sex $;
+17         cards;
+22         ;
+23         run;
+NOTE: DATA WORK.A2
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.A2 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24         data a3;
+25         input name $ age;
+26         cards;
+31         ;
+32         run;
+NOTE: DATA WORK.A3
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.A3 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33         data a4;
+34         input name $ sex $ age;
+35         cards;
+39         ;
+40         run;
+NOTE: DATA WORK.A4
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.A4 has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41         DATA d; SET a1 a2; RUN; /* set�� ������ 2�� �Ҵ�: �����͸� 2�� �ҷ��´�.(X) ������ 2���� �����Ѵ�.(O)*/
+NOTE: DATA WORK.D
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: There were 4 observations read from the data set WORK.A2.
+NOTE: The data set WORK.D has 8 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         /* �� set�� 2�� �Ἥ ������ �����͸� �Ҵ��ϴ� �Ͱ� �ϳ��� set�� 2���� �����͸� �Ҵ��ϴ� ���� ����� ������ �ٸ��� ����!*/
+43         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.D
+
+NOTE: PROC PRINT completed: 8 observations printed, 2 variables
+
+NOTE: There were 8 observations read from the data set WORK.D.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45         DATA e; SET a2 a3; RUN;
+NOTE: DATA WORK.E
+
+
+NOTE: There were 4 observations read from the data set WORK.A2.
+NOTE: There were 4 observations read from the data set WORK.A3.
+NOTE: The data set WORK.E has 8 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.E
+
+NOTE: PROC PRINT completed: 8 observations printed, 3 variables
+
+NOTE: There were 8 observations read from the data set WORK.E.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         DATA f; SET a1 a4; RUN;
+NOTE: DATA WORK.F
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: There were 3 observations read from the data set WORK.A4.
+NOTE: The data set WORK.F has 7 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+49         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.F
+
+NOTE: PROC PRINT completed: 7 observations printed, 3 variables
+
+NOTE: There were 7 observations read from the data set WORK.F.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50
+51         data aa1; set a1;run;
+NOTE: DATA WORK.AA1
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: The data set WORK.AA1 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52         data aa2;set a2;run;
+NOTE: DATA WORK.AA2
+
+
+NOTE: There were 4 observations read from the data set WORK.A2.
+NOTE: The data set WORK.AA2 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         proc sort data=aa1; by name; run; /* name ������ ����(���ĺ� ����)���� �з� �� ����*/
+NOTE: PROC SORT data=WORK.AA1
+
+NOTE: There were 4 observations read from the data set WORK.AA1.
+NOTE: The data set WORK.AA1 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+55         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.AA1
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.AA1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+56         proc sort data=aa2; by name; run;
+NOTE: PROC SORT data=WORK.AA2
+
+NOTE: There were 4 observations read from the data set WORK.AA2.
+NOTE: The data set WORK.AA2 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+57         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.AA2
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.AA2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58         /* ���� �� ������ �ϴ� ���� �ƴϰ�, ������ ���� �� �� �����ϴ� ���̴�. ���� ���� �����ϸ� ���� �߻�!*/
+59         DATA ff;
+60         SET aa1 aa2;
+61         by name;
+62         RUN;
+NOTE: DATA WORK.FF
+
+
+NOTE: There were 4 observations read from the data set WORK.AA1.
+NOTE: There were 4 observations read from the data set WORK.AA2.
+NOTE: The data set WORK.FF has 8 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.FF
+
+NOTE: PROC PRINT completed: 8 observations printed, 2 variables
+
+NOTE: There were 8 observations read from the data set WORK.FF.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64         DATA g; SET a1; SET a3; RUN; /* ���� ���սÿ��� ������ set ������ ������־�� �Ѵ�.*/
+NOTE: DATA WORK.G
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: There were 4 observations read from the data set WORK.A3.
+NOTE: The data set WORK.G has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65         /* �ڿ� ���� ����� �ִٸ� �ڿ� �ִ� ���� �ڸ��� �����ϰ� �ȴ�.*/
+66         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.G
+
+NOTE: PROC PRINT completed: 4 observations printed, 3 variables
+
+NOTE: There were 4 observations read from the data set WORK.G.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67         DATA g1; SET a3; SET a1; RUN; /* ���� a3�� ȣ��Ǵ� �ٸ� ����� ��µȴ�.*/
+NOTE: DATA WORK.G1
+
+
+NOTE: There were 4 observations read from the data set WORK.A3.
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: The data set WORK.G1 has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68         PROC PRINT;RUN;
+NOTE: PROC PRINT data=WORK.G1
+
+NOTE: PROC PRINT completed: 4 observations printed, 3 variables
+
+NOTE: There were 4 observations read from the data set WORK.G1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69         DATA h; SET a1; SET a4; RUN; /* ��, ������ ������ ���� ���� ����� �������� �ȴ�.*/
+NOTE: DATA WORK.H
+
+
+NOTE: There were 4 observations read from the data set WORK.A1.
+NOTE: There were 3 observations read from the data set WORK.A4.
+NOTE: The data set WORK.H has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.H
+
+NOTE: PROC PRINT completed: 3 observations printed, 3 variables
+
+NOTE: There were 3 observations read from the data set WORK.H.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71         DATA h1; SET a4; SET a1; RUN;
+NOTE: DATA WORK.H1
+
+
+NOTE: There were 3 observations read from the data set WORK.A4.
+NOTE: There were 3 observations read from the data set WORK.A1.
+NOTE: The data set WORK.H1 has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72         PROC PRINT;RUN;
+NOTE: PROC PRINT data=WORK.H1
+
+NOTE: PROC PRINT completed: 3 observations printed, 3 variables
+
+NOTE: There were 3 observations read from the data set WORK.H1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

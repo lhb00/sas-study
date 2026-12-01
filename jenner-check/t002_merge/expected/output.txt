@@ -1,0 +1,26 @@
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     1
+
+                                  Obs    name     year    make       model      color
+
+                                   1     Nancy    1989    Daewoo     Lemans     Silver
+                                   2     Mary     2000    Kia        Capital    Purple
+                                   3     Bill     1985    Hyundai    Presto     White
+                                   4                                            Red
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     2
+
+                                  Obs    name     year    make       model      color
+
+                                   1     Nancy    1989    Daewoo     Lemans     Silver
+                                   2     Mary     2000    Kia        Capital    Purple
+                                   3     Bill     1985    Hyundai    Presto     White
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     3
+
+                                  Obs    name     year    make       model      color
+
+                                   1     Ann         .                          Grey
+                                   2     Bill     1985    Hyundai    Presto     White
+                                   3     Mary     2000    Kia        Capital    Purple
+                                   4     Nancy    1989    Daewoo     Lemans     Silver
+

@@ -1,0 +1,199 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sas�� �����͸� �ٷ�� �ſ� ���ؼ� �ý����� �����Ѵٸ�, �� �˾ƾ��ϴ� ������ �ִ�. �װ��� ������ �����̴�. */
+5          /* ����� ������ �ƴϳ� ����������, �߿��� �����̹Ƿ� �� �����ص���. */
+6          /* sas�� � ��Ŀ�������� �����͸� �о���̰� ����ϴ� ���=> �̸� �˾ƾ߸� �ذ� ������ ������ �ִ�. */
+7          /* PDV: cards������ �����͸� ���� �� �߰��� �ӽ����� �Ű������� ���·� ������ �ӹ��� �ȴ�. �� ������ �ӹ��� ������ PDV�̴�.*/
+8          /* �������� PDV �󿡼� ����ġ�� �����ϰ�, �ý��� �������� Ư�� ���� ������ �����ϰ� �ȴ�.*/
+9          /* data�� ���� �� �����鿡 �ش��ϴ� PDV ������ Ȯ�� �Ǵ� �� X, data step�� ���۵� �� Ȯ����.*/
+10
+11         data s1;
+12         input m f@@;
+13         cards;
+15         ; run;
+NOTE: DATA WORK.S1
+
+NOTE: Processing inline DATALINES (1 lines)
+
+NOTE: The data set WORK.S1 has 2 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         data s2;
+18         set s1; /* s1�� �ҷ��������� 0���� �������� �ִٰ� �����ִ�. �� s1�� ���������� �ҷ����� ���ߴ°�? */
+19         stop;
+20         h = m * 2; /* �α� â�� ���� 3���� ������ �ִ�.=> h�� �����Ǿ����� �� �� �ִ�. => data step�� ���۵Ǵ� ���� ������ �����ǹǷ� stop������ ���� X*/
+21         run; /* data step�� _n_�� run�� ���� �� ���� �ٽ� �������� �ö� 1�� �����Ѵ�.*/
+NOTE: DATA WORK.S2
+
+
+NOTE: There were 1 observations read from the data set WORK.S1.
+NOTE: The data set WORK.S2 has 0 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22         /* �� ���� �� ���� ����ġ�� �д� ���̴�. _n_=5��� �ؼ� 5���� ����ġ�� �� ���� �д� ���� ���� �ƴ�! */
+23
+24         data s3;
+25         counter1=_n_; /* counter1, counter2 ���� ���̳��� ����: data step���� ���� 1�� �����߱� �����̴�.*/
+26         set s1;
+27         counter2=_n_;
+28         run;
+NOTE: DATA WORK.S3
+
+
+NOTE: There were 2 observations read from the data set WORK.S1.
+NOTE: The data set WORK.S3 has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+29         proc print; run;
+NOTE: PROC PRINT data=WORK.S3
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.S3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         data s4;
+32         set s1;
+33         h = m * 2;
+34         run;
+NOTE: DATA WORK.S4
+
+
+NOTE: There were 2 observations read from the data set WORK.S1.
+NOTE: The data set WORK.S4 has 2 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35         proc print; run;
+NOTE: PROC PRINT data=WORK.S4
+
+NOTE: PROC PRINT completed: 2 observations printed, 3 variables
+
+NOTE: There were 2 observations read from the data set WORK.S4.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+36         data s1;
+37         input m f@@;
+38         cards;
+40         ; run;
+NOTE: DATA WORK.S1
+
+NOTE: Processing inline DATALINES (1 lines)
+
+NOTE: The data set WORK.S1 has 2 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         data r1;
+43         input x j@@;
+44         cards;
+46         ;run;
+NOTE: DATA WORK.R1
+
+NOTE: Processing inline DATALINES (1 lines)
+
+NOTE: The data set WORK.R1 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         data h1;
+49         merge r1 s1;
+50         run;
+NOTE: DATA WORK.H1
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 1 observations read from the data set WORK.R1.
+NOTE: There were 2 observations read from the data set WORK.S1.
+NOTE: The data set WORK.H1 has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         proc print; run;
+NOTE: PROC PRINT data=WORK.H1
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.H1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         data h2;
+54         set r1 s1;
+55         run;
+NOTE: DATA WORK.H2
+
+
+NOTE: There were 1 observations read from the data set WORK.R1.
+NOTE: There were 2 observations read from the data set WORK.S1.
+NOTE: The data set WORK.H2 has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+56         proc print; run;
+NOTE: PROC PRINT data=WORK.H2
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+
+NOTE: There were 3 observations read from the data set WORK.H2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         data h3;
+59         set r1; set s1;
+60         run;
+NOTE: DATA WORK.H3
+
+
+NOTE: There were 1 observations read from the data set WORK.R1.
+NOTE: There were 1 observations read from the data set WORK.S1.
+NOTE: The data set WORK.H3 has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61         proc print; run;
+NOTE: PROC PRINT data=WORK.H3
+
+NOTE: PROC PRINT completed: 1 observations printed, 4 variables
+
+NOTE: There were 1 observations read from the data set WORK.H3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+62
+63         data h4;
+64         if _n_=1 then set r1;
+65         set s1;
+66         run;
+NOTE: DATA WORK.H4
+
+
+NOTE: There were 2 observations read from the data set WORK.S1.
+NOTE: There were 1 observations read from the data set WORK.R1.
+NOTE: The data set WORK.H4 has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67         proc print; run;
+NOTE: PROC PRINT data=WORK.H4
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.H4.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68         /* ������ �����غ��̴� ���� ������ _n_ ���� ��� ��ȭ�ϴ����� �����غ��� ����� �ʴ�.*/

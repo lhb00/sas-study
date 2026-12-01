@@ -1,0 +1,47 @@
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     1
+
+                                                 Obs    sex    course
+
+                                                  1      M     stat1111
+                                                  2      M     stat3214
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     2
+
+                                                Obs    sex     course
+
+                                                 1     F       stat1111
+                                                 2     Male    stat1111
+                                                 3     F       stat2113
+                                                 4     F       stat3214
+                                                 5     Male    stat3214
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     3
+
+                                               Obs    sex       course
+
+                                                1     Female    stat1111
+                                                2     Male      stat1111
+                                                3     Female    stat2113
+                                                4     Female    stat3214
+                                                5     Male      stat3214
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     4
+
+                                                Obs    sex     course
+
+                                                 1     F       stat1111
+                                                 2     Male    stat1111
+                                                 3     F       stat2113
+                                                 4     F       stat3214
+                                                 5     M       stat3214
+
+                                                   The Jenner System               17:47 Tuesday, December 1, 2026     5
+
+                                               Obs    sex        course
+
+                                                1     Female1    stat1111
+                                                2     Male1      stat1111
+                                                3     Female2    stat2113
+                                                4     Female2    stat3214
+                                                5     Male2      stat3214
+

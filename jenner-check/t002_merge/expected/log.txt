@@ -1,0 +1,149 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* set���� merge���� ����� �׻� ������ ���� �ƴϴ�.*/
+5          DATA owner;
+6          input name $;
+7          cards;
+11         ; run;
+NOTE: DATA WORK.OWNER
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.OWNER has 3 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12         DATA car;
+13         input year $ make $ model $;
+14         cards;
+18         ; RUN;
+NOTE: DATA WORK.CAR
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.CAR has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         DATA color;
+20         input color$;
+21         cards;
+26         ; RUN;
+NOTE: DATA WORK.COLOR
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.COLOR has 4 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27         DATA driver1;
+28         merge owner car color; /* merge���� set���� �ٸ��� ������ set���� ������� �ʿ䰡 ����.*/
+29         /* set���� �������� ������ ���� ���� �������� �����Ǿ����� merge���� �������� ������ ū ���� �������� �����ȴ�.*/
+30         /* �ݸ� ���뺯���� ��� set���� �����ϰ� �ڿ� �ִ� �����͸� �������� �����ȴ�.*/
+31         run;
+NOTE: DATA WORK.DRIVER1
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 3 observations read from the data set WORK.OWNER.
+NOTE: There were 3 observations read from the data set WORK.CAR.
+NOTE: There were 4 observations read from the data set WORK.COLOR.
+NOTE: The data set WORK.DRIVER1 has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32         proc print; run;
+NOTE: PROC PRINT data=WORK.DRIVER1
+
+NOTE: PROC PRINT completed: 4 observations printed, 5 variables
+
+NOTE: There were 4 observations read from the data set WORK.DRIVER1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33
+34         DATA driver0; /* set���� ��*/
+35         set owner; set car; set color;run;
+NOTE: DATA WORK.DRIVER0
+
+
+NOTE: There were 3 observations read from the data set WORK.OWNER.
+NOTE: There were 3 observations read from the data set WORK.CAR.
+NOTE: There were 3 observations read from the data set WORK.COLOR.
+NOTE: The data set WORK.DRIVER0 has 3 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+36         proc print;run;
+NOTE: PROC PRINT data=WORK.DRIVER0
+
+NOTE: PROC PRINT completed: 3 observations printed, 5 variables
+
+NOTE: There were 3 observations read from the data set WORK.DRIVER0.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+37         data car1;
+38         input name $ year make $ model $;
+39         cards;
+43         ; run;
+NOTE: DATA WORK.CAR1
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.CAR1 has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44         data color1;
+45         input name $ color $;
+46         cards;
+51         ; run;
+NOTE: DATA WORK.COLOR1
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.COLOR1 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         proc sort data =car1; /* ���������� �̸� sort�ϰ� �����ؾ��Ѵ�. �׷��� ������ ������ �߻��Ѵ�.*/
+54         			by name; run; /* name ������ �������� ������ �����Ϳ� ���� ����*/
+NOTE: PROC SORT data=WORK.CAR1
+
+NOTE: There were 3 observations read from the data set WORK.CAR1.
+NOTE: The data set WORK.CAR1 has 3 observations and 4 variables.
+NOTE: PROC SORT statement used.
+55         proc sort data =color1;
+56         			by name; run;
+NOTE: PROC SORT data=WORK.COLOR1
+
+NOTE: There were 4 observations read from the data set WORK.COLOR1.
+NOTE: The data set WORK.COLOR1 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+57         data driver2;
+58         			merge car1 color1;
+59         			by name;
+60         			run;
+NOTE: DATA WORK.DRIVER2
+
+
+NOTE: There were 3 observations read from the data set WORK.CAR1.
+NOTE: There were 4 observations read from the data set WORK.COLOR1.
+NOTE: The data set WORK.DRIVER2 has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61         proc print; run;
+NOTE: PROC PRINT data=WORK.DRIVER2
+
+NOTE: PROC PRINT completed: 4 observations printed, 5 variables
+
+NOTE: There were 4 observations read from the data set WORK.DRIVER2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

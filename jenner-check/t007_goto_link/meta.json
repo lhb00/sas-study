@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_goto_link",
+  "source_file": "goto_link.sas",
+  "source_blob_sha": "d0652aaecad2f936541529652d53881b9cea5d5b",
+  "source_commit": "fad78789dd312bb9cdc66a0ef1096e9399bbd68f",
+  "notes": "Study script run unmodified; inline CARDS data, options obs=100 autoexec."
+}
